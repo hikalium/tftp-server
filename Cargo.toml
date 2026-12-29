@@ -1,0 +1,22 @@
+[package]
+name = "tftp-server"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98"
+description = "A temporary, single-file, read-only TFTP server"
+repository = "https://github.com/hikalium/tftp-server"
+license = "MIT"
+readme = "README.md"
+keywords = ["tftp", "server", "firmware"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["src/**", "tests/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "rust-toolchain.toml"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
